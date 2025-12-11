@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Маяковский: Революция в плакате. Окна РОСТА</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Иконки Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+    <!-- Шрифты Google -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;800&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a1a2e;
+            --secondary-color: #d72631;
+            --accent-color: #ff9a00;
+            --light-color: #f5f5f5;
+            --dark-color: #0f0f1a;
+            --paper-color: #f8f1e5;
+            --ink-color: #2a2a2a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Raleway', sans-serif;
+            line-height: 1.8;
+            color: var(--ink-color);
+            background-color: var(--light-color);
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d72631' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+            opacity: 0.4;
+            z-index: -1;
+        }
+        
+        h1, h2, h3, h4, h5, .display-1, .display-2 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+        
+        .navbar {
+            background-color: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            transition: all 0.5s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+        
+        .navbar-brand .logo-accent {
+            color: var(--accent-color);
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            margin: 0 0.5rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .hero-section {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: linear-gradient(rgba(15, 15, 26, 0.85), rgba(26, 26, 46, 0.9)), url('https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+        }
+        
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            max-width: 700px;
+        }
+        
+        .typed-text {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary-color);
+            bottom: -10px;
+            left: 0;
+        }
+        
+        .section-title.center::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .parallax-section {
+            min-height: 70vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .parallax-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 15, 26, 0.8);
+        }
+        
+        .parallax-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+        }
+        
+        .content-section {
+            padding: 100px 0;
+            background-color: white;
+        }
+        
+        .alternate-bg {
+            background-color: var(--paper-color);
+            position: relative;
+        }
+        
+        .paper-texture {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://www.transparenttextures.com/patterns/paper.png');
+            opacity: 0.3;
+            z-index: 0;
+        }
+        
+        .feature-card {
+            border: none;
+            border-radius: 0;
+            overflow: hidden;
+            background-color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            height: 100%;
+            position: relative;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-img-top {
+            height: 250px;
+            object-fit: cover;
+            filter: grayscale(30%);
+            transition: filter 0.5s ease;
+        }
+        
+        .feature-card:hover .card-img-top {
+            filter: grayscale(0%);
+        }
+        
+        .card-title {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .quote-section {
+            padding: 120px 0;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #16213e 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .quote-section::before {
+            content: '"';
+            position: absolute;
+            font-family: 'Playfair Display', serif;
+            font-size: 30rem;
+            color: rgba(255, 255, 255, 0.03);
+            top: -100px;
+            left: -50px;
+            line-height: 1;
+        }
+        
+        .quote {
+            font-size: 2rem;
+            font-weight: 300;
+            line-height: 1.6;
+            font-style: italic;
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .quote-author {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+        
+        .timeline-container {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--primary-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+        
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        
+        .timeline-content:hover {
+            transform: scale(1.02);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            transform: rotate(45deg);
+            top: 20px;
+            right: -10px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            transform: rotate(45deg);
+            top: 20px;
+            left: -10px;
+        }
+        
+        .timeline-year {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background-color: white;
+            border: 5px solid var(--secondary-color);
+            border-radius: 50%;
+            top: 20px;
+            z-index: 1;
+            box-shadow: 0 0 0 5px rgba(215, 38, 49, 0.2);
+        }
+        
+        .timeline-item:nth-child(odd)::after {
+            right: -13px;
+        }
+        
+        .timeline-item:nth-child(even)::after {
+            left: -13px;
+        }
+        
+        .gallery-container {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            height: 300px;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease, filter 0.6s ease;
+            filter: sepia(0.3) contrast(1.1);
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+            filter: sepia(0) contrast(1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 20px 20px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        
+        .modal-content {
+            border-radius: 0;
+            border: none;
+            background-color: var(--paper-color);
+        }
+        
+        .modal-header {
+            border-bottom: 2px solid var(--primary-color);
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .modal-body {
+            padding: 0;
+        }
+        
+        .modal-image {
+            width: 100%;
+            height: auto;
+        }
+        
+        .image-info {
+            padding: 20px;
+            background-color: white;
+        }
+        
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 80px 0 30px;
+            position: relative;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+        }
+        
+        .footer-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-title::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-color);
+            bottom: -8px;
+            left: 0;
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 50px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* Анимации */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 1s ease forwards;
+        }
+        
+        .stagger-animation > * {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        /* Исправления адаптивности */
+        @media screen and (max-width: 1200px) {
+            .hero-title {
+                font-size: 3.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media screen and (max-width: 992px) {
+            .hero-title {
+                font-size: 3.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .timeline-container::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content::after {
+                left: -10px;
+                right: auto;
+                top: 20px;
+                transform: rotate(45deg);
+            }
+            
+            .timeline-item:nth-child(even) .timeline-content::after {
+                left: -10px;
+                top: 20px;
+            }
+            
+            .timeline-item::after {
+                left: 18px !important;
+            }
+            
+            .quote {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media screen and (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+                line-height: 1.2;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+                margin-bottom: 2rem;
+            }
+            
+            .section-title::after {
+                width: 60px;
+                height: 3px;
+            }
+            
+            .content-section {
+                padding: 60px 0;
+            }
+            
+            .quote-section {
+                padding: 80px 0;
+            }
+            
+            .quote {
+                font-size: 1.5rem;
+                line-height: 1.5;
+            }
+            
+            .quote-section::before {
+                font-size: 20rem;
+                top: -50px;
+                left: -30px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 15px;
+            }
+            
+            .gallery-item {
+                height: 250px;
+            }
+            
+            .parallax-section {
+                min-height: 50vh;
+                background-attachment: scroll;
+            }
+            
+            .feature-card {
+                margin-bottom: 20px;
+            }
+            
+            .feature-card:hover {
+                transform: translateY(-8px);
+            }
+            
+            .footer {
+                padding: 50px 0 20px;
+            }
+            
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+            
+            .nav-link {
+                margin: 0 0.3rem;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media screen and (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+                margin-bottom: 1rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+                line-height: 1.5;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .quote {
+                font-size: 1.3rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .gallery-item {
+                height: 220px;
+            }
+            
+            .card-img-top {
+                height: 200px;
+            }
+            
+            .timeline-content {
+                padding: 20px;
+            }
+            
+            .modal-dialog.modal-xl {
+                margin: 10px;
+                max-width: calc(100% - 20px);
+            }
+            
+            .modal-body .row {
+                flex-direction: column;
+            }
+            
+            .modal-body .col-md-8,
+            .modal-body .col-md-4 {
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+        
+        @media screen and (max-width: 400px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+            
+            .navbar-brand {
+                font-size: 1.3rem;
+            }
+            
+            .timeline-item {
+                padding-left: 50px;
+                padding-right: 15px;
+            }
+            
+            .timeline-item::after {
+                width: 20px;
+                height: 20px;
+                left: 15px !important;
+            }
+            
+            .gallery-item {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <span class="logo-accent">М</span>АЯКОВСКИЙ
+                <span class="logo-accent">/</span> РОСТА
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">Контекст</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#rosta">Окна РОСТА</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#timeline">Хронология</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery">Галерея</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#legacy">Наследие</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Герой-секция -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div class="hero-content">
+                        <h1 class="hero-title fade-in-up">РЕВОЛЮЦИЯ В ПЛАКАТЕ</h1>
+                        <p class="hero-subtitle fade-in-up" style="animation-delay: 0.2s;">
+                            Послереволюционное творчество Владимира Маяковского 
+                            в проекте <span class="typed-text">«Окна сатиры РОСТА»</span> — 
+                            уникальный синтез поэзии, графики и политической агитации
+                        </p>
+                        <!-- Кнопка "Исследовать проект" удалена -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- О проекте -->
+    <section id="about" class="content-section">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-10 mx-auto">
+                    <h2 class="section-title">ИСТОРИЧЕСКИЙ КОНТЕКСТ</h2>
+                    <p class="lead mb-4">После Октябрьской революции 1917 года новая советская власть остро нуждалась в эффективных инструментах пропаганды и агитации. В условиях гражданской войны и разрухи традиционные медиа были недоступны широким массам.</p>
+                </div>
+            </div>
+            
+            <div class="row stagger-animation">
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <img src="https://avatars.mds.yandex.net/i?id=2a909d98d0ae6c7716d9558925554a11a67b8e2e-10686310-images-thumbs&n=13" class="card-img-top" alt="Революционная Россия">
+                        <div class="card-body">
+                            <h5 class="card-title">Революционный период</h5>
+                            <p class="card-text">1919-1921 годы — время гражданской войны, интервенции и острой политической борьбы. Искусство становится инструментом идеологической работы.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <img src="https://ug.ru/wp-content/uploads/2022/07/vladimir-mayakovskij.jpg" class="card-img-top" alt="Владимир Маяковский">
+                        <div class="card-body">
+                            <h5 class="card-title">Роль Маяковского</h5>
+                            <p class="card-text">Поэт становится активным участником строительства новой культуры. Его работа в РОСТА — попытка слияния авангардного искусства с политической агитацией.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card">
+                        <img src="https://avatars.mds.yandex.net/i?id=cda1325b8a71c4b3ff6933d0fc221f93-5234839-images-thumbs&n=13" class="card-img-top" alt="Агитационное искусство">
+                        <div class="card-body">
+                            <h5 class="card-title">Агитационное искусство</h5>
+                            <p class="card-text">«Окна РОСТА» создавались вручную, тиражировались с помощью трафаретов и выставлялись в витринах по всей стране, становясь «газетой для неграмотных».</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Параллакс секция -->
+    <section class="parallax-section" style="background-image: url('https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');">
+        <div class="parallax-overlay"></div>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <div class="parallax-content">
+                        <h2 class="mb-4">«Это не только стихи, а и подписи к громадным рисункам»</h2>
+                        <p class="lead">Так Маяковский описывал суть «Окон РОСТА» — синтез поэтического слова и визуального образа, создававший новый язык агитационного искусства.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Окна РОСТА -->
+    <section id="rosta" class="content-section alternate-bg">
+        <div class="paper-texture"></div>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <h2 class="section-title center text-center">«ОКНА САТИРЫ РОСТА»</h2>
+                    <p class="text-center mb-5">Уникальный проект Российского телеграфного агентства, объединивший поэтов, художников и сатириков</p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="p-4 bg-white shadow-sm h-100">
+                        <h4 class="mb-3" style="color: var(--secondary-color);">Технология создания</h4>
+                        <p>Каждое «Окно РОСТА» создавалось вручную. Художник рисовал оригинал, который затем переносился на трафареты. Команда из 3-4 человек могла изготовить до 300 копий за ночь.</p>
+                        <p>Плакаты отличались лаконичным стилем, яркими цветами и минималистичной графикой, что позволяло быстро их тиражировать и легко воспринимать.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="p-4 bg-white shadow-sm h-100">
+                        <h4 class="mb-3" style="color: var(--secondary-color);">Темы и сюжеты</h4>
+                        <p>Маяковский и его коллеги оперативно реагировали на текущие события:</p>
+                        <ul>
+                            <li>Борьба с белогвардейцами и интервентами</li>
+                            <li>Критика бюрократизма и саботажа</li>
+                            <li>Агитация за новую экономическую политику</li>
+                            <li>Международная солидарность рабочих</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-10 mx-auto">
+                    <div class="p-5 bg-white shadow-sm">
+                        <h4 class="mb-4 text-center">Поэтика Маяковского в «Окнах РОСТА»</h4>
+                        <p>Тексты Маяковского для плакатов отличались острой сатирой, афористичностью и ритмическим разнообразием. Поэт использовал:</p>
+                        <div class="row mt-4">
+                            <div class="col-md-4 text-center mb-3">
+                                <div class="p-3 border rounded">
+                                    <i class="bi bi-chat-quote display-6 mb-3" style="color: var(--secondary-color);"></i>
+                                    <h6>Оксюмороны и парадоксы</h6>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-center mb-3">
+                                <div class="p-3 border rounded">
+                                    <i class="bi bi-megaphone display-6 mb-3" style="color: var(--secondary-color);"></i>
+                                    <h6>Лозунговость и призывность</h6>
+                                </div>
+                            </div>
+                            <div class="col-md-4 text-center mb-3">
+                                <div class="p-3 border rounded">
+                                    <i class="bi bi-palette display-6 mb-3" style="color: var(--secondary-color);"></i>
+                                    <h6>Визуализацию метафор</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Цитата -->
+    <section class="quote-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto text-center">
+                    <div class="quote">
+                        «Это — протокольная запись труднейшего трехлетия революционной борьбы, переданная пятнами красок и звоном лозунгов. Это — телеграфные вести, моментально переданные в плакат, и декрет, сейчас же распространяемый частушкой».
+                    </div>
+                    <div class="quote-author">— В.В. Маяковский об «Окнах РОСТА»</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Хронология -->
+    <section id="timeline" class="content-section">
+        <div class="container">
+            <h2 class="section-title center text-center mb-5">ХРОНОЛОГИЯ ПРОЕКТА</h2>
+            
+            <div class="timeline-container">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">1919</div>
+                        <h4>Начало работы</h4>
+                        <p>Осенью 1919 года Маяковский приходит в «Окна РОСТА» по приглашению Михаила Черемных. Создает первые плакаты, посвященные борьбе с Деникиным и Юденичем.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">1920</div>
+                        <h4>Пик активности</h4>
+                        <p>Маяковский работает практически ежедневно, создавая плакаты на злободневные темы. За год создано более 200 «Окон». Основная тема — борьба с Врангелем и иностранной интервенцией.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">1921</div>
+                        <h4>Переход к мирным темам</h4>
+                        <p>С окончанием гражданской войны меняется тематика плакатов. Маяковский создает серии о восстановлении хозяйства, борьбе с бюрократизмом, голодом и разрухой.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">1922</div>
+                        <h4>Завершение проекта</h4>
+                        <p>«Окна РОСТА» постепенно прекращают существование. Маяковский сосредотачивается на поэзии, но опыт работы в РОСТА оказывает огромное влияние на его дальнейшее творчество.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Галерея -->
+    <section id="gallery" class="content-section alternate-bg">
+        <div class="paper-texture"></div>
+        <div class="container">
+            <h2 class="section-title center text-center mb-5">ГАЛЕРЕЯ РАБОТ</h2>
+            <p class="text-center mb-5">Плакаты «Окон РОСТА» с текстами Владимира Маяковского</p>
+            
+            <div class="gallery-container">
+                <div class="gallery-grid">
+                    <!-- Изображения будут добавлены через JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Наследие -->
+    <section id="legacy" class="content-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <h2 class="section-title center text-center mb-5">НАСЛЕДИЕ И ЗНАЧЕНИЕ</h2>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="p-4 h-100" style="background-color: var(--primary-color); color: white;">
+                        <h4 class="mb-3">Художественное влияние</h4>
+                        <p>«Окна РОСТА» стали важнейшим этапом в развитии советского плаката. Опыт Маяковского повлиял на поколения художников-графиков, работавших в жанре политической сатиры.</p>
+                        <p>Синтез поэзии и визуального образа, достигнутый в «Окнах», предвосхитил многие приемы современной рекламы и медиаискусства.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="p-4 h-100" style="background-color: var(--secondary-color); color: white;">
+                        <h4 class="mb-3">Историческое значение</h4>
+                        <p>Проект стал уникальным явлением в истории медиа — первой масштабной попыткой создания оперативного агитационного искусства, реагирующего на текущие события.</p>
+                        <p>Для Маяковского работа в РОСТА была реализацией его концепции искусства как прямого участия в строительстве новой жизни.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-8 mx-auto">
+                    <div class="p-5 text-center" style="background-color: var(--paper-color); border: 1px solid rgba(0,0,0,0.1);">
+                        <h4 class="mb-4">«Окна РОСТА» в современном контексте</h4>
+                        <p>В цифровую эпоху опыт «Окон РОСТА» приобретает новое звучание. Их оперативность, вирусный потенциал и синтез текста с изображением предвосхитили логику современных социальных медиа и мемов.</p>
+                        <!-- Кнопка "Вернуться к началу" удалена -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 mb-4">
+                    <h3 class="footer-title">МАЯКОВСКИЙ / РОСТА</h3>
+                    <p>Образовательный проект, посвященный послереволюционному творчеству Владимира Маяковского в контексте агитационного искусства.</p>
+                    <p class="mt-3"><strong>Автор проекта:</strong> Артём Коннов</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2025 Образовательный проект. Все права на изображения принадлежат их авторам и правообладателям.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно для галереи -->
+    <div class="modal fade" id="galleryModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">«Окно РОСТА» Владимира Маяковского</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <img id="modalImage" class="modal-image" src="" alt="Плакат РОСТА">
+                        </div>
+                        <div class="col-md-4">
+                            <div class="image-info">
+                                <h5 id="modalTitle" class="mb-3"></h5>
+                                <p id="modalDescription" class="mb-3"></p>
+                                <p><strong>Год:</strong> <span id="modalYear"></span></p>
+                                <p><strong>Тематика:</strong> <span id="modalTheme"></span></p>
+                                <p id="modalText" class="fst-italic mt-4"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Изменение навигации при прокрутке
+            const navbar = document.querySelector('.navbar');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 100) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+            
+            // Плавная прокрутка
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        // Обновление активного пункта меню
+                        document.querySelectorAll('.nav-link').forEach(link => {
+                            link.classList.remove('active');
+                        });
+                        this.classList.add('active');
+                        
+                        // Прокрутка к элементу
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Анимация появления элементов при прокрутке
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        
+                        // Для элементов с классом stagger-animation
+                        if (entry.target.classList.contains('stagger-animation')) {
+                            const children = entry.target.children;
+                            Array.from(children).forEach((child, index) => {
+                                setTimeout(() => {
+                                    child.style.opacity = '1';
+                                    child.style.transform = 'translateY(0)';
+                                }, index * 200);
+                            });
+                        }
+                    }
+                });
+            }, observerOptions);
+            
+            // Наблюдаем за элементами таймлайна
+            document.querySelectorAll('.timeline-item').forEach(item => {
+                observer.observe(item);
+            });
+            
+            // Наблюдаем за секцией с карточками
+            const staggerSection = document.querySelector('.stagger-animation');
+            if (staggerSection) {
+                observer.observe(staggerSection);
+            }
+            
+            // Галерея изображений - ИЗМЕНЕННЫЕ ДАННЫЕ
+            const galleryData = [
+                {
+                    id: 1,
+                    title: "РОСТА № 322",
+                    year: "Сентябрь 1920",
+                    theme: "Революционный подъем",
+                    description: "Плакат Маяковского, выражающий оптимизм и веру в революционные преобразования. Художник и автор текста: Владимир Маяковский.",
+                    text: "Мы на вершину вылезли из буржуазной ночи!",
+                    image: "https://avatars.mds.yandex.net/i?id=0e9bfc9c22091c9a83ac362a8667f189e5b7c30c-5877964-images-thumbs&n=13"
+                },
+                {
+                    id: 2,
+                    title: "РОСТА № 730",
+                    year: "Декабрь 1920 — 1921",
+                    theme: "Солидарность и взаимопомощь",
+                    description: "Плакат, призывающий к помощи шахтерам в тяжелых условиях послереволюционного периода. Художник и автор текста: Владимир Маяковский.",
+                    text: "Вам голодно? Вам холодно? Помогите более вас голодающему и холодающему шахтеру — Шахтер дает вам уголь, уголь спасет вас от голода и разрухи.",
+                    image: "https://avatars.mds.yandex.net/i?id=9a1620dfba6d5e40e771d3261b73778e1e75b144-5312482-images-thumbs&n=13"
+                },
+                {
+                    id: 3,
+                    title: "РОСТА № 607",
+                    year: "Ноябрь 1920",
+                    theme: "Победа над буржуазией",
+                    description: "Плакат, провозглашающий победу над буржуазией в России. Художник: Михаил Черемных, текст: Владимир Маяковский.",
+                    text: "Дожмем! В России буржуазия побеждена.",
+                    image: "https://avatars.mds.yandex.net/i?id=7005e5b86de1366acf4025d54fa35f3b9ff61727-16343258-images-thumbs&n=13"
+                },
+                {
+                    id: 4,
+                    title: "РОСТА № 842",
+                    year: "Январь 1921",
+                    theme: "День Красной армии",
+                    description: "Плакат, посвященный Дню Красной армии. Призывает к заботе о красноармейцах. Художник: Михаил Черемных, текст: Владимир Маяковский.",
+                    text: "Помни о дне красной казармы! Сегодня красной казармы день! 1) Насыть красноармейца 2) Просвети! 3) Обуй! 4) Одень!",
+                    image: "https://avatars.mds.yandex.net/i?id=01269b4a9a01d11be1d5cafb7423ee3deaeac5d6-4949521-images-thumbs&n=13"
+                },
+                {
+                    id: 5,
+                    title: "Агитация за новую экономику",
+                    year: "1921",
+                    theme: "НЭП и восстановление",
+                    description: "Плакат, агитирующий за новую экономическую политику и восстановление хозяйства после гражданской войны.",
+                    text: "Заводы — фронту, заводы — миру! От станка — к станку, от стали — к стали!",
+                    image: "https://avatars.mds.yandex.net/i?id=cb489095af1a2e9c8feda6b6e0d4d5a9b3882b2d-8273295-images-thumbs&n=13"
+                },
+                {
+                    id: 6,
+                    title: "Международная солидарность",
+                    year: "1920",
+                    theme: "Международное рабочее движение",
+                    description: "Плакат, выражающий солидарность с рабочим движением в других странах. Характерный стиль «Окон РОСТА».",
+                    text: "Пролетарии всех стран, соединяйтесь! Наш лозунг — всемирный Советский Союз!",
+                    image: "https://avatars.mds.yandex.net/get-entity_search/516403/315908206/SUx104_2x"
+                }
+            ];
+            
+            const galleryGrid = document.querySelector('.gallery-grid');
+            const galleryModal = new bootstrap.Modal(document.getElementById('galleryModal'));
+            
+            // Заполняем галерею
+            galleryData.forEach(item => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                galleryItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.title}" data-id="${item.id}">
+                    <div class="gallery-overlay">
+                        <h5>${item.title}</h5>
+                        <p>${item.year} • ${item.theme}</p>
+                    </div>
+                `;
+                
+                galleryItem.addEventListener('click', function() {
+                    const id = parseInt(this.querySelector('img').getAttribute('data-id'));
+                    const data = galleryData.find(item => item.id === id);
+                    
+                    if (data) {
+                        document.getElementById('modalImage').src = data.image;
+                        document.getElementById('modalTitle').textContent = data.title;
+                        document.getElementById('modalDescription').textContent = data.description;
+                        document.getElementById('modalYear').textContent = data.year;
+                        document.getElementById('modalTheme').textContent = data.theme;
+                        document.getElementById('modalText').textContent = data.text;
+                        
+                        galleryModal.show();
+                    }
+                });
+                
+                galleryGrid.appendChild(galleryItem);
+            });
+            
+            // Анимация заголовка
+            const heroTitle = document.querySelector('.hero-title');
+            if (heroTitle) {
+                heroTitle.style.animation = 'fadeInUp 1s ease forwards';
+            }
+            
+            // Параллакс эффект для секций
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const parallaxSections = document.querySelectorAll('.parallax-section');
+                
+                parallaxSections.forEach(section => {
+                    const speed = 0.5;
+                    section.style.backgroundPositionY = `${scrolled * speed}px`;
+                });
+            });
+        });
+    </script>
+</body>
+  </html>
